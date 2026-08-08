@@ -1,0 +1,43 @@
+<view class="container">
+  
+
+  <view class="header">
+    <view class="title">智联环境监测</view>
+    <view class="subtitle">Real-time IoT Data Monitor</view>
+  </view>
+
+
+  <view class="card-grid">
+
+    <view class="card">
+      <view class="card-title">温度 Temp</view>
+      <view class="card-value" style="color: #ff5722;">{{temp}}°C</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">湿度 Hum</view>
+      <view class="card-value" style="color: #03a9f4;">{{hum}}%</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">距离 Dist</view>
+      <view class="card-value" style="color: #4caf50;">{{dist}}cm</view>
+    </view>
+  </view>
+
+  <view class="chart-container">
+    <view class="chart-header">
+      <text>📉 数据历史趋势</text>
+      <text style="font-size: 10px; color: #999;">(点击上方图例可隐藏曲线)</text>
+    </view>
+    <view class="chart-box">
+      <ec-canvas id="mychart-dom-line" canvas-id="mychart-line" ec="{{ ec }}"></ec-canvas>
+    </view>
+  </view>
+
+  <view class="footer-box">
+    <text class="time-text">📅 数据采集时间: {{time}}</text>
+    <button class="refresh-btn" bindtap="refreshAll" type="primary">立即刷新数据</button>
+  </view>
+
+</view>

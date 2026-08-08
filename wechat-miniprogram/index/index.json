@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "ec-canvas": "../../ec-canvas/ec-canvas"
+  },
+  "navigationBarTitleText": "环境监测数据终端",
+  "navigationBarBackgroundColor": "#f6f7fb",
+  "navigationBarTextStyle": "black"
+}

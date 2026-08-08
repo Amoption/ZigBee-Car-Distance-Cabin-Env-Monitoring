@@ -1,0 +1,30 @@
+# ── Python / Django ──────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+db.sqlite3
+*.sqlite3
+.env
+
+# ── IAR / ZigBee 编译产物 ────────────────────────
+*.r51
+*.pbi
+*.pbd
+*.lst
+*.s51
+*.map
+*.d51
+*.hex
+*.a51
+Obj/
+List/
+Exe/
+
+# ── 微信开发者工具 ───────────────────────────────
+project.private.config.json
+
+# ── 操作系统 / IDE ───────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

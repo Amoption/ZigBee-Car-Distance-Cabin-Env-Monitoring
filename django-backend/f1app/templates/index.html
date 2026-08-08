@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>智能环境监控中心</title>
+    <script src="{% static 'javascript/echarts.js' %}"></script>
+    <style>
+        body { background-color: #f0f2f5; font-family: sans-serif; text-align: center; }
+        .container { margin-top: 30px; }
+        /* 使用 Flex 布局让三个图表横向排列 */
+        .chart-box { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 20px; /* 图表间距 */
+        }
+        .chart { 
+            width: 350px; 
+            height: 300px; 
+            background: white; 
+            border-radius: 10px; 
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+        }
+        #status { margin-bottom: 20px; font-weight: bold; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 智能环境感知系统</h1>
+        <div id="status">正在连接服务器...</div>
+        
+        <div class="chart-box">
+            <!-- 准备三个 div 放图表 -->
+            <div id="tempChart" class="chart"></div>
+            <div id="humChart" class="chart"></div>
+            <div id="distChart" class="chart"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // 1. 初始化三个图表
+        var tempChart = echarts.init(document.getElementById('tempChart'));
+        var humChart = echarts.init(document.getElementById('humChart'));
+        var distChart = echarts.init(document.getElementById('distChart'));
+
+        // 2. 通用仪表盘配置函数
+        function getOption(name, color, value, unit, max) {
+            return {
+                series: [{
+                    type: 'gauge',
+                    name: name,
+                    min: 0,
+                    max: max, // 动态设置最大值
+                    detail: { formatter: '{value}' + unit, fontSize: 16 },
+                    data: [{ value: value, name: name }],
+                    axisLine: { lineStyle: { color: color, width: 10 } },
+                    pointer: { width: 5 }
+                }]
+            };
+        }
+
+        // 3. 初始显示 (距离最大值设为 200cm)
+        tempChart.setOption(getOption('温度', [[1, '#FF6E76']], 0, '℃', 50));
+        humChart.setOption(getOption('湿度', [[1, '#58D9F9']], 0, '%', 100));
+        distChart.setOption(getOption('距离', [[1, '#7CFFB2']], 0, 'cm', 200));
+
+        // 4. WebSocket 连接
+        var ws_scheme = window.location.protocol === "https:" ? "wss" : "ws";
+        var ws_path = ws_scheme + '://' + window.location.host + '/wstest/';
+        var chatSocket = new WebSocket(ws_path);
+
+        chatSocket.onopen = function() {
+            document.getElementById('status').innerText = "✅ 实时数据传输中...";
+            document.getElementById('status').style.color = "green";
+        };
+
+        chatSocket.onmessage = function(e) {
+            var res = JSON.parse(e.data);
+            var data = res.message; // 拿到后端推送的 {temp:.., hum:.., dist:..}
+            
+            console.log("收到:", data);
+            
+            // 5. 分别更新三个图表
+            tempChart.setOption({ series: [{ data: [{ value: data.temp, name: '温度' }] }] });
+            humChart.setOption({ series: [{ data: [{ value: data.hum, name: '湿度' }] }] });
+            // 【新增】更新距离图表
+            distChart.setOption({ series: [{ data: [{ value: data.dist, name: '距离' }] }] });
+        };
+    </script>
+</body>
+</html>
