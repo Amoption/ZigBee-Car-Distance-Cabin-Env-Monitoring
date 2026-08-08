@@ -203,7 +203,7 @@ daphne -b 0.0.0.0 -p 8000 text1.asgi:application
 
 ## 👤 关于
 
-作者：**谢俊豪** · 独立开发的个人物联网全栈项目
+作者：**Amoption** · 独立开发的个人物联网全栈项目
 
 技术栈：`ZigBee` · `Z-Stack` · `CC2530` · `MQTT` · `Django` · `Django Channels` · `WebSocket` · `MySQL` · `微信小程序` · `ECharts`
 
